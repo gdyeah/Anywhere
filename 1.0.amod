@@ -1,0 +1,98 @@
+
+# ============================================================
+# Anywhere 2.7 Module
+# Clash_rule.js V5.15.8 - Extended Migration V1.1
+#
+# 说明：
+# 1. 尽可能移植 V5.15.8 的自定义域名、局域网及 STUN 规则。
+# 2. routing = 0 表示 Default，导入后需要在 Anywhere 中手动指定 PROXY。
+# 3. routing = 1 表示 Direct。
+# 4. 本模块不包含 DNS、Fake-IP、测速组、代理节点组等功能。
+# ============================================================
+
+[Module]
+name = Clash_rule V5.15.8 Anywhere V1.1
+description = Extended migration of Clash_rule.js V5.15.8 for Anywhere 2.7
+
+# ------------------------------------------------------------
+# 1. 特殊代理域名
+# 导入后请在 Routing 页面将此规则集指定为 PROXY
+# ------------------------------------------------------------
+
+[Routing]
+name = V5.15.8 Special Proxy Domains
+routing = 0
+2, hatch-api.meta.ai
+2, hatch.metaaivm.com
+2, apple-relay.cloudflare.com
+2, mask.icloud.com
+2, mask-h2.icloud.com
+2, graph.facebook.com
+
+# ------------------------------------------------------------
+# 2. STUN 域名代理
+# 导入后请在 Routing 页面将此规则集指定为 PROXY
+#
+# 注意：只能匹配域名中包含 stun 的主机名，
+# 无法按 UDP/TCP 端口匹配。
+# ------------------------------------------------------------
+
+[Routing]
+name = V5.15.8 STUN Hostname Proxy
+routing = 0
+3, stun
+
+# ------------------------------------------------------------
+# 3. 特殊直连域名
+# 导入后请在 Routing 页面将此规则集指定为 DIRECT
+# 修正原脚本中 amazon.com 前面的多余空格
+# ------------------------------------------------------------
+
+[Routing]
+name = V5.15.8 Direct Exceptions
+routing = 1
+2, snssdk.com
+2, bdurl.net
+2, amazon.com
+
+# ------------------------------------------------------------
+# 4. Synology 及局域网域名直连
+# 导入后请在 Routing 页面将此规则集指定为 DIRECT
+# ------------------------------------------------------------
+
+[Routing]
+name = V5.15.8 Synology and LAN Domains
+routing = 1
+2, synology.com
+2, quickconnect.to
+2, synology.me
+2, lan
+2, local
+2, home.arpa
+
+# ------------------------------------------------------------
+# 5. 私有 IPv4 地址直连
+# 导入后请在 Routing 页面将此规则集指定为 DIRECT
+# ------------------------------------------------------------
+
+[Routing]
+name = V5.15.8 Private IPv4 Direct
+routing = 1
+0, 10.0.0.0/8
+0, 100.64.0.0/10
+0, 127.0.0.0/8
+0, 169.254.0.0/16
+0, 172.16.0.0/12
+0, 192.168.0.0/16
+
+# ------------------------------------------------------------
+# 6. 私有 IPv6 地址直连
+# 导入后请在 Routing 页面将此规则集指定为 DIRECT
+# ------------------------------------------------------------
+
+[Routing]
+name = V5.15.8 Private IPv6 Direct
+routing = 1
+1, ::1/128
+1, fc00::/7
+1, fe80::/10
